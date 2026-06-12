@@ -295,7 +295,9 @@ function show(id){
 function start(){
   username = document.getElementById('username').value.trim() || T[lang].defaultName;
   round = 1;
-  a = null; b = null; c = null;
+  a = null;
+  b = null;
+  c = null;
   scores = resetScores();
   show('game');
   round1();
@@ -325,14 +327,18 @@ function render(arr, text){
   const box = document.getElementById('choices');
   q.innerText = `${username} - ${text}`;
   box.innerHTML = '';
+
   arr.forEach(o => {
     const card = document.createElement('div');
     card.className = 'card';
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', '0');
     card.setAttribute('aria-label', lang === 'ar' ? o.ar : o.en);
+
     card.addEventListener('click', () => pick(o.id));
-    card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') pick(o.id); });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') pick(o.id);
+    });
 
     const emoji = document.createElement('div');
     emoji.className = 'emoji';
